@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>TRI crédit immobilier — au-delà du test à un an</title>
+<meta name="description" content="Comparez le vrai TRI d'un achat immobilier à crédit avec le test annuel simplifié, et à un scénario location + placement." />
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#0f1d35" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero__eyebrow">Au-delà de la mensualité</div>
+    <h1 class="hero__title">Le crédit finit,<br><span class="hero__accent">le bien continue</span></h1>
+    <p class="hero__sub">
+      Un test « rendement de l'année&nbsp;1 contre taux du crédit » ignore que la dette a une échéance,
+      alors que la valorisation du bien n'en a pas. Cet outil calcule le vrai TRI sur toute la durée
+      de détention, et le compare au test simplifié ainsi qu'à un scénario location&nbsp;+&nbsp;placement.
+    </p>
+  </header>
+
+  <main class="grid">
+
+    <section class="panel panel--inputs" aria-label="Hypothèses">
+      <h2 class="panel__title">Hypothèses</h2>
+
+      <div class="field-group">
+        <h3 class="field-group__title">Le bien</h3>
+        <label class="field">
+          <span>Prix d'achat</span>
+          <input id="prix" type="number" value="400000" step="1000" />
+        </label>
+        <label class="field">
+          <span>Frais d'acquisition</span>
+          <input id="frais" type="number" value="8" step="0.5" />
+          <em>%</em>
+        </label>
+        <label class="field">
+          <span>Valorisation annuelle attendue</span>
+          <input id="appreciation" type="number" value="1.5" step="0.1" />
+          <em>%</em>
+        </label>
+      </div>
+
+      <div class="field-group">
+        <h3 class="field-group__title">Le financement</h3>
+        <label class="field">
+          <span>Apport personnel</span>
+          <input id="apport" type="number" value="80000" step="1000" />
+        </label>
+        <label class="field">
+          <span>Taux du crédit (hors assurance)</span>
+          <input id="taux" type="number" value="3.10" step="0.05" />
+          <em>%</em>
+        </label>
+        <label class="field">
+          <span>Assurance emprunteur</span>
+          <input id="assurance" type="number" value="0.30" step="0.05" />
+          <em>% du capital</em>
+        </label>
+        <label class="field">
+          <span>Durée du crédit</span>
+          <input id="dureeCredit" type="number" value="25" step="1" />
+          <em>ans</em>
+        </label>
+      </div>
+
+      <div class="field-group">
+        <h3 class="field-group__title">L'usage</h3>
+        <label class="field">
+          <span>Loyer mensuel évité</span>
+          <input id="loyer" type="number" value="1500" step="10" />
+        </label>
+        <label class="field">
+          <span>Charges annuelles propriétaire</span>
+          <input id="charges" type="number" value="4800" step="100" />
+          <em>taxe foncière, entretien, assurance</em>
+        </label>
+      </div>
+
+      <div class="field-group">
+        <h3 class="field-group__title">L'horizon</h3>
+        <label class="field">
+          <span>Durée totale de détention</span>
+          <input id="dureeDetention" type="number" value="30" step="1" />
+          <em>ans</em>
+        </label>
+        <label class="field">
+          <span>Rendement du placement alternatif</span>
+          <input id="tauxAlt" type="number" value="3" step="0.1" />
+          <em>%, sert d'actualisation</em>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel panel--results" aria-label="Résultats">
+      <h2 class="panel__title">Résultats</h2>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat__label">Coût total d'entrée</div>
+          <div class="stat__value" id="coutEntree">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat__label">Montant emprunté</div>
+          <div class="stat__value" id="montantEmprunte">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat__label">Mensualité</div>
+          <div class="stat__value" id="mensualite">—</div>
+        </div>
+      </div>
+
+      <div class="compare">
+        <div class="compare__block">
+          <div class="compare__eyebrow">Test naïf — année 1 seulement</div>
+          <div class="compare__line">Rendement total an 1 : <strong id="naifRendement">—</strong></div>
+          <div class="compare__line">Coût du crédit : <strong id="naifTaux">—</strong></div>
+          <div id="naifBadge" class="badge-slot"></div>
+        </div>
+
+        <div class="compare__block compare__block--highlight">
+          <div class="compare__eyebrow">TRI réel sur toute la détention</div>
+          <div class="compare__line compare__line--big">TRI : <strong id="triValue">—</strong></div>
+          <div class="compare__line">VAN (au taux alternatif) : <strong id="vanValue">—</strong></div>
+          <div id="triBadge" class="badge-slot"></div>
+        </div>
+      </div>
+
+      <p class="explain" id="explainText"></p>
+
+      <div class="compare compare--wealth">
+        <div class="compare__block">
+          <div class="compare__eyebrow">Patrimoine final — achat à crédit</div>
+          <div class="compare__line compare__line--big" id="patrimoineProprietaire">—</div>
+        </div>
+        <div class="compare__block">
+          <div class="compare__eyebrow">Patrimoine final — location + placement</div>
+          <div class="compare__line compare__line--big" id="patrimoineLocataire">—</div>
+        </div>
+      </div>
+      <div id="ecartBadge" class="badge-slot badge-slot--center"></div>
+
+      <div class="chart-wrap">
+        <h3 class="chart-title">Trajectoire du patrimoine</h3>
+        <svg id="chartSvg" viewBox="0 0 900 340" preserveAspectRatio="none" class="chart"></svg>
+        <div class="legend">
+          <span class="legend__item"><i class="legend__swatch legend__swatch--owner"></i>Achat à crédit</span>
+          <span class="legend__item"><i class="legend__swatch legend__swatch--renter"></i>Location + placement</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="panel panel--table" aria-label="Détail année par année">
+    <h2 class="panel__title">Détail année par année</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Année</th>
+            <th>Intérêts payés</th>
+            <th>Capital remboursé</th>
+            <th>Capital restant dû</th>
+            <th>Valeur du bien</th>
+            <th>Gain d'usage net</th>
+            <th>Patrimoine propriétaire</th>
+            <th>Patrimoine locataire</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footnote">
+    Outil de simulation pédagogique — les hypothèses (taux, valorisation, charges) sont modifiables et n'engagent
+    aucune garantie de résultat. TRI calculé par bissection sur les flux nets ; VAN actualisée au taux du placement
+    alternatif renseigné.
+  </footer>
+
+</div>
+<script src="./engine.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
