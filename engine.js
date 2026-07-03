@@ -89,10 +89,35 @@ function irr(cashflows) {
 }
 
 /**
- * Calcule le scénario complet achat vs location sur la durée choisie.
+ * Fait varier le taux de valorisation annuel et recalcule TRI/VAN/patrimoine
+ * pour chaque scénario, afin de montrer à quel point le résultat dépend de
+ * cette hypothèse unique.
+ */
+function computeSensitivity(baseParams, appreciationScenarios) {
+  return appreciationScenarios.map((appreciationPct) => {
+    const res = computeScenario({ ...baseParams, appreciationPct });
+    return {
+      appreciationPct,
+      tri: res.tri,
+      van: res.van,
+      patrimoineFinalProprietaire: res.patrimoineFinalProprietaire,
+      isBase: appreciationPct === baseParams.appreciationPct,
+    };
+  });
+}
+
+/**
+ * Calcule un DCF (discounted cash flow) complet de l'opération : entrées et
+ * sorties explicites année par année, valeur terminale à la date de sortie
+ * choisie (au taux de valorisation choisi), puis actualisation.
+ *
  * params = {
- *   prix, fraisPct, apport, tauxCredit, assurancePct, dureeCredit,
- *   loyerMensuel, chargesAnnuelles, appreciationPct, dureeDetention,
+ *   prix, fraisPct,
+ *   apport, tauxCredit, assurancePct, dureeCredit,
+ *   loyerMensuel, croissanceLoyerPct,
+ *   taxeAnnuelle, croissanceTaxePct,
+ *   travauxAnnuels, croissanceTravauxPct,
+ *   appreciationPct, anneeSortie,
  *   tauxActualisation
  * }
  */
@@ -102,89 +127,109 @@ function computeScenario(p) {
 
   const amort = buildAmortization(montantEmprunte, p.tauxCredit, p.assurancePct, p.dureeCredit);
 
-  const N = p.dureeDetention;
-  const rows = [];
-  const cashflowsAchat = [-p.apport];
-  const naiveTest = [];
-
-  // Portefeuille "location + placement"
-  let portefeuilleLocataire = p.apport; // investi dès le départ au taux alternatif
+  const N = p.anneeSortie;
   const rAlt = p.tauxActualisation / 100;
-  const loyerAnnuel = p.loyerMensuel * 12;
+  const loyerAnnuelInitial = p.loyerMensuel * 12;
+
+  // --- Ligne t = 0 : acquisition financée par emprunt + apport ---
+  const rows = [
+    {
+      year: 0,
+      entreeEmprunt: montantEmprunte,
+      sortieAcquisition: -coutTotalEntree,
+      entreeLoyer: 0,
+      sortieTaxe: 0,
+      sortieTravaux: 0,
+      sortieDette: 0,
+      valeurTerminale: 0,
+      sortieSoldeRestant: 0,
+      sortieFraisVente: 0,
+      fluxNet: montantEmprunte - coutTotalEntree, // = -apport
+      valeurBien: p.prix,
+      balanceEnd: montantEmprunte,
+      patrimoineProprietaire: p.prix - montantEmprunte,
+      patrimoineLocataire: p.apport,
+    },
+  ];
+
+  const cashflows = [rows[0].fluxNet];
+
+  // Portefeuille "location + placement" (référence pédagogique)
+  let portefeuilleLocataire = p.apport;
 
   for (let t = 1; t <= N; t++) {
     const amortYear = t <= amort.annual.length ? amort.annual[t - 1] : null;
-    const debtService = amortYear ? amortYear.debtService + amortYear.insurancePaid : 0;
+    const sortieDette = amortYear ? -(amortYear.debtService + amortYear.insurancePaid) : 0;
     const balanceEnd = amortYear ? amortYear.balanceEnd : 0;
 
+    const entreeLoyer = loyerAnnuelInitial * Math.pow(1 + p.croissanceLoyerPct / 100, t - 1);
+    const sortieTaxe = -p.taxeAnnuelle * Math.pow(1 + p.croissanceTaxePct / 100, t - 1);
+    const sortieTravaux = -p.travauxAnnuels * Math.pow(1 + p.croissanceTravauxPct / 100, t - 1);
+
     const valeurBien = propertyValue(p.prix, p.appreciationPct, t);
-    const valeurBienPrec = propertyValue(p.prix, p.appreciationPct, t - 1);
-    const plusValueAnnee = valeurBien - valeurBienPrec;
 
-    // --- Flux réel du propriétaire (hors vente) ---
-    const gainUsageBrut = loyerAnnuel - p.chargesAnnuelles;
-    let cfAnnuel = gainUsageBrut - debtService;
-
-    // --- Vente en dernière année ---
-    let produitVente = 0;
+    let valeurTerminale = 0;
+    let sortieSoldeRestant = 0;
+    let sortieFraisVente = 0;
     if (t === N) {
-      produitVente = valeurBien - balanceEnd;
-      cfAnnuel += produitVente;
+      valeurTerminale = valeurBien;
+      sortieSoldeRestant = -balanceEnd;
+      sortieFraisVente = -valeurBien * (p.fraisSortiePct / 100);
     }
-    cashflowsAchat.push(cfAnnuel);
 
-    // --- Test naïf façon article : rendement annuel vs coût du crédit ---
-    const rendementUsagePct = (gainUsageBrut / coutTotalEntree) * 100;
-    const rendementTotalPct = ((gainUsageBrut + plusValueAnnee) / coutTotalEntree) * 100;
-    naiveTest.push({
-      year: t,
-      rendementUsagePct,
-      rendementTotalPct,
-      coutCreditPct: p.tauxCredit,
-      verdictNaif: rendementTotalPct > p.tauxCredit ? "favorable" : "défavorable",
-    });
+    const fluxNet =
+      entreeLoyer + sortieTaxe + sortieTravaux + sortieDette + valeurTerminale + sortieSoldeRestant + sortieFraisVente;
+    cashflows.push(fluxNet);
 
-    // --- Scénario location + placement ---
+    // --- Scénario location + placement (référence) ---
     portefeuilleLocataire *= 1 + rAlt;
-    const depenseProprietaire = p.chargesAnnuelles + debtService;
-    const depenseLocataire = loyerAnnuel;
-    const surplusInvesti = depenseProprietaire - depenseLocataire; // >0 si propriétaire paie plus cette année-là
+    const depenseProprietaire = -sortieTaxe - sortieTravaux - sortieDette;
+    const depenseLocataire = entreeLoyer;
+    const surplusInvesti = depenseProprietaire - depenseLocataire;
     portefeuilleLocataire += surplusInvesti;
     if (portefeuilleLocataire < 0) portefeuilleLocataire = 0;
 
     rows.push({
       year: t,
-      interestPaid: amortYear ? amortYear.interestPaid : 0,
-      capitalPaid: amortYear ? amortYear.capitalPaid : 0,
-      debtService,
-      balanceEnd,
+      entreeEmprunt: 0,
+      sortieAcquisition: 0,
+      entreeLoyer,
+      sortieTaxe,
+      sortieTravaux,
+      sortieDette,
+      valeurTerminale,
+      sortieSoldeRestant,
+      sortieFraisVente,
+      fluxNet,
       valeurBien,
-      plusValueAnnee,
-      gainUsageNet: gainUsageBrut - debtService,
-      cfAnnuel,
-      produitVente,
-      patrimoineProprietaire: valeurBien - balanceEnd,
+      balanceEnd,
+      patrimoineProprietaire: valeurBien - balanceEnd + (t === N ? sortieFraisVente : 0),
       patrimoineLocataire: portefeuilleLocataire,
     });
   }
 
-  const tri = irr(cashflowsAchat);
-  const van = npv(rAlt, cashflowsAchat);
+  // --- Actualisation ligne par ligne (table DCF) ---
+  let cumulActualise = 0;
+  rows.forEach((row) => {
+    const facteur = 1 / Math.pow(1 + rAlt, row.year);
+    row.fluxActualise = row.fluxNet * facteur;
+    cumulActualise += row.fluxActualise;
+    row.cumulActualise = cumulActualise;
+  });
 
-  const patrimoineFinalProprietaire = rows[rows.length - 1].patrimoineProprietaire;
-  const patrimoineFinalLocataire = rows[rows.length - 1].patrimoineLocataire;
+  const tri = irr(cashflows);
+  const van = npv(rAlt, cashflows);
 
-  // Test naïf "moyen article" : moyenne du rendement total sur les 1res années du crédit (comme dans l'exemple du magazine, calculé année 1)
-  const naifAnnee1 = naiveTest[0];
+  const lastRow = rows[rows.length - 1];
+  const patrimoineFinalProprietaire = lastRow.valeurBien - lastRow.balanceEnd + lastRow.sortieFraisVente;
+  const patrimoineFinalLocataire = lastRow.patrimoineLocataire;
 
   return {
     coutTotalEntree,
     montantEmprunte,
     amort,
     rows,
-    cashflowsAchat,
-    naiveTest,
-    naifAnnee1,
+    cashflows,
     tri,
     van,
     patrimoineFinalProprietaire,

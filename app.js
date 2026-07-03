@@ -13,9 +13,14 @@ function readParams() {
     assurancePct: +$("assurance").value,
     dureeCredit: +$("dureeCredit").value,
     loyerMensuel: +$("loyer").value,
-    chargesAnnuelles: +$("charges").value,
+    croissanceLoyerPct: +$("croissanceLoyer").value,
+    taxeAnnuelle: +$("taxe").value,
+    croissanceTaxePct: +$("croissanceTaxe").value,
+    travauxAnnuels: +$("travaux").value,
+    croissanceTravauxPct: +$("croissanceTravaux").value,
     appreciationPct: +$("appreciation").value,
-    dureeDetention: +$("dureeDetention").value,
+    anneeSortie: +$("anneeSortie").value,
+    fraisSortiePct: +$("fraisSortie").value,
     tauxActualisation: +$("tauxAlt").value,
   };
 }
@@ -29,10 +34,6 @@ function verdictBadge(ok, textOk, textKo) {
 
 function render() {
   const p = readParams();
-  if (p.dureeCredit > p.dureeDetention) {
-    // on autorise, le crédit peut dépasser la détention (revente avant la fin) -> ok mathématiquement
-  }
-
   const res = computeScenario(p);
 
   // --- Résumé haut de page ---
@@ -50,14 +51,6 @@ function render() {
     verdictBadge(triFavorable, "Rentable vs placement alternatif", "Moins rentable que le placement")
   );
 
-  const naif = res.naifAnnee1;
-  $("naifRendement").textContent = fmtPct(naif.rendementTotalPct);
-  $("naifTaux").textContent = fmtPct(naif.coutCreditPct);
-  const naifBadgeHost = $("naifBadge");
-  naifBadgeHost.innerHTML = "";
-  const naifFavorable = naif.rendementTotalPct > naif.coutCreditPct;
-  naifBadgeHost.appendChild(verdictBadge(naifFavorable, "« Opération favorable » (test 1 an)", "« Opération défavorable » (test 1 an)"));
-
   $("patrimoineProprietaire").textContent = fmtEUR(res.patrimoineFinalProprietaire);
   $("patrimoineLocataire").textContent = fmtEUR(res.patrimoineFinalLocataire);
   const ecartHost = $("ecartBadge");
@@ -67,23 +60,51 @@ function render() {
     verdictBadge(buyWins, "Achat gagnant de " + fmtEUR(Math.abs(res.ecartPatrimoine)), "Location+placement gagnant de " + fmtEUR(Math.abs(res.ecartPatrimoine)))
   );
 
-  // --- Explication dynamique du décalage naïf / TRI ---
+  // --- Explication dynamique du résultat ---
   const explain = $("explainText");
-  if (naifFavorable === triFavorable) {
+  if (triFavorable) {
     explain.textContent =
-      "Ici, le test annuel simplifié et le TRI multi-année pointent dans la même direction.";
-  } else if (!naifFavorable && triFavorable) {
-    explain.textContent =
-      "Le test à un an juge l'opération défavorable (le rendement de l'année 1 ne couvre pas encore le coût du crédit), mais le TRI sur " +
-      p.dureeDetention +
-      " ans est favorable : une fois le crédit soldé, le bien continue de se valoriser sans plus aucun coût de financement, ce qui compense largement les premières années.";
+      "Le TRI (" +
+      fmtPct(res.tri * 100) +
+      ") dépasse le taux de placement alternatif (" +
+      fmtPct(p.tauxActualisation) +
+      ") : sur " +
+      p.anneeSortie +
+      " ans, le crédit s'éteint avant la sortie, si bien que la fin de période profite pleinement de la valorisation sans plus aucun coût de financement.";
   } else {
     explain.textContent =
-      "Le test à un an paraît favorable, mais le TRI sur la durée complète est inférieur au placement alternatif : la valorisation espérée ne suffit pas à compenser le coût cumulé du crédit et les frais sur toute la période.";
+      "Le TRI (" +
+      (res.tri !== null ? fmtPct(res.tri * 100) : "n/c") +
+      ") est inférieur au taux de placement alternatif (" +
+      fmtPct(p.tauxActualisation) +
+      ") : la valorisation espérée et le loyer évité ne suffisent pas à compenser le coût cumulé du crédit, des charges et des frais sur cette durée.";
   }
 
   renderTable(res, p);
   renderChart(res, p);
+  renderSensitivity(p);
+}
+
+function renderSensitivity(p) {
+  const base = p.appreciationPct;
+  // construit une grille autour de l'hypothèse choisie, plus 0 % en référence basse
+  const raw = [0, 0.5, 1, base, 1.5, 2, 3].map((v) => Math.round(v * 10) / 10);
+  const scenarios = [...new Set(raw)].sort((a, b) => a - b);
+
+  const results = computeSensitivity(p, scenarios);
+  const tbody = $("sensitivityBody");
+  tbody.innerHTML = "";
+  results.forEach((r) => {
+    const tr = document.createElement("tr");
+    if (r.isBase) tr.classList.add("row--base");
+    tr.innerHTML = `
+      <td>${fmtPct(r.appreciationPct)}${r.isBase ? " <span class='tag-base'>hypothèse retenue</span>" : ""}</td>
+      <td>${r.tri !== null ? fmtPct(r.tri * 100) : "n/c"}</td>
+      <td>${fmtEUR(r.van)}</td>
+      <td>${fmtEUR(r.patrimoineFinalProprietaire)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
 }
 
 function renderTable(res, p) {
@@ -92,15 +113,21 @@ function renderTable(res, p) {
   res.rows.forEach((row) => {
     const tr = document.createElement("tr");
     if (row.year === p.dureeCredit) tr.classList.add("row--creditEnd");
+    if (row.year === p.anneeSortie) tr.classList.add("row--exit");
     tr.innerHTML = `
       <td>${row.year}</td>
-      <td>${fmtEUR(row.interestPaid)}</td>
-      <td>${fmtEUR(row.capitalPaid)}</td>
-      <td>${fmtEUR(row.balanceEnd)}</td>
-      <td>${fmtEUR(row.valeurBien)}</td>
-      <td>${fmtEUR(row.gainUsageNet)}</td>
-      <td>${fmtEUR(row.patrimoineProprietaire)}</td>
-      <td>${fmtEUR(row.patrimoineLocataire)}</td>
+      <td>${row.entreeEmprunt ? fmtEUR(row.entreeEmprunt) : "—"}</td>
+      <td>${row.sortieAcquisition ? fmtEUR(row.sortieAcquisition) : "—"}</td>
+      <td>${row.entreeLoyer ? fmtEUR(row.entreeLoyer) : "—"}</td>
+      <td>${row.sortieTaxe ? fmtEUR(row.sortieTaxe) : "—"}</td>
+      <td>${row.sortieTravaux ? fmtEUR(row.sortieTravaux) : "—"}</td>
+      <td>${row.sortieDette ? fmtEUR(row.sortieDette) : "—"}</td>
+      <td>${row.valeurTerminale ? fmtEUR(row.valeurTerminale) : "—"}</td>
+      <td>${row.sortieFraisVente ? fmtEUR(row.sortieFraisVente) : "—"}</td>
+      <td>${row.sortieSoldeRestant ? fmtEUR(row.sortieSoldeRestant) : "—"}</td>
+      <td class="cell--strong">${fmtEUR(row.fluxNet)}</td>
+      <td>${fmtEUR(row.fluxActualise)}</td>
+      <td class="cell--strong">${fmtEUR(row.cumulActualise)}</td>
     `;
     tbody.appendChild(tr);
   });
@@ -145,8 +172,8 @@ function renderChart(res, p) {
   }
 
   // ligne fin de crédit
-  if (p.dureeCredit <= n) {
-    const xEnd = xFor(p.dureeCredit - 1);
+  if (p.dureeCredit <= p.anneeSortie) {
+    const xEnd = xFor(p.dureeCredit);
     const vline = document.createElementNS("http://www.w3.org/2000/svg", "line");
     vline.setAttribute("x1", xEnd);
     vline.setAttribute("x2", xEnd);
@@ -178,8 +205,9 @@ function renderChart(res, p) {
   svg.appendChild(pathRenter);
 
   // axe X (années clés)
-  [1, Math.round(n / 2), n].forEach((yr) => {
-    const i = yr - 1;
+  const maxYear = rows[rows.length - 1].year;
+  [0, Math.round(maxYear / 2), maxYear].forEach((yr) => {
+    const i = yr; // rows[0] = année 0
     const x = xFor(i);
     const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
     label.setAttribute("x", x);

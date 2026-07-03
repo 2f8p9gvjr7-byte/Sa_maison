@@ -76,23 +76,46 @@
           <input id="loyer" type="number" value="1500" step="10" />
         </label>
         <label class="field">
-          <span>Charges annuelles propriétaire</span>
-          <input id="charges" type="number" value="4800" step="100" />
-          <em>taxe foncière, entretien, assurance</em>
+          <span>Progression annuelle du loyer</span>
+          <input id="croissanceLoyer" type="number" value="1.5" step="0.1" />
+          <em>%/an</em>
+        </label>
+        <label class="field">
+          <span>Taxe foncière (aujourd'hui)</span>
+          <input id="taxe" type="number" value="2000" step="50" />
+        </label>
+        <label class="field">
+          <span>Progression annuelle de la taxe</span>
+          <input id="croissanceTaxe" type="number" value="2" step="0.1" />
+          <em>%/an</em>
+        </label>
+        <label class="field">
+          <span>Travaux, entretien, assurance</span>
+          <input id="travaux" type="number" value="2800" step="50" />
+        </label>
+        <label class="field">
+          <span>Progression annuelle des travaux</span>
+          <input id="croissanceTravaux" type="number" value="2" step="0.1" />
+          <em>%/an</em>
         </label>
       </div>
 
       <div class="field-group">
         <h3 class="field-group__title">L'horizon</h3>
         <label class="field">
-          <span>Durée totale de détention</span>
-          <input id="dureeDetention" type="number" value="30" step="1" />
+          <span>Année de sortie (revente)</span>
+          <input id="anneeSortie" type="number" value="30" step="1" />
           <em>ans</em>
         </label>
         <label class="field">
-          <span>Rendement du placement alternatif</span>
+          <span>Frais de sortie (agence, notaire…)</span>
+          <input id="fraisSortie" type="number" value="6" step="0.5" />
+          <em>% du prix de vente</em>
+        </label>
+        <label class="field">
+          <span>Taux d'actualisation</span>
           <input id="tauxAlt" type="number" value="3" step="0.1" />
-          <em>%, sert d'actualisation</em>
+          <em>% (coût du capital)</em>
         </label>
       </div>
     </section>
@@ -115,18 +138,13 @@
         </div>
       </div>
 
-      <div class="compare">
-        <div class="compare__block">
-          <div class="compare__eyebrow">Test naïf — année 1 seulement</div>
-          <div class="compare__line">Rendement total an 1 : <strong id="naifRendement">—</strong></div>
-          <div class="compare__line">Coût du crédit : <strong id="naifTaux">—</strong></div>
-          <div id="naifBadge" class="badge-slot"></div>
+      <div class="hero-result">
+        <div class="hero-result__main">
+          <div class="hero-result__label">TRI réel sur toute la détention</div>
+          <div class="hero-result__number"><span id="triValue">—</span></div>
         </div>
-
-        <div class="compare__block compare__block--highlight">
-          <div class="compare__eyebrow">TRI réel sur toute la détention</div>
-          <div class="compare__line compare__line--big">TRI : <strong id="triValue">—</strong></div>
-          <div class="compare__line">VAN (au taux alternatif) : <strong id="vanValue">—</strong></div>
+        <div class="hero-result__aside">
+          <div class="hero-result__line">VAN au taux alternatif<br /><strong id="vanValue">—</strong></div>
           <div id="triBadge" class="badge-slot"></div>
         </div>
       </div>
@@ -153,24 +171,48 @@
           <span class="legend__item"><i class="legend__swatch legend__swatch--renter"></i>Location + placement</span>
         </div>
       </div>
+
+      <div class="sensitivity">
+        <h3 class="chart-title">Sensibilité à l'hypothèse de valorisation</h3>
+        <p class="sensitivity__note">
+          Le résultat final dépend presque entièrement de ce seul paramètre. Voici le TRI et la VAN pour
+          plusieurs hypothèses, toutes choses égales par ailleurs.
+        </p>
+        <table class="sensitivity__table">
+          <thead>
+            <tr>
+              <th>Valorisation / an</th>
+              <th>TRI</th>
+              <th>VAN</th>
+              <th>Patrimoine final (achat)</th>
+            </tr>
+          </thead>
+          <tbody id="sensitivityBody"></tbody>
+        </table>
+      </div>
     </section>
 
   </main>
 
-  <section class="panel panel--table" aria-label="Détail année par année">
-    <h2 class="panel__title">Détail année par année</h2>
+  <section class="panel panel--table" aria-label="Tableau DCF détaillé">
+    <h2 class="panel__title">Tableau DCF — entrées / sorties année par année</h2>
     <div class="table-scroll">
       <table>
         <thead>
           <tr>
             <th>Année</th>
-            <th>Intérêts payés</th>
-            <th>Capital remboursé</th>
-            <th>Capital restant dû</th>
-            <th>Valeur du bien</th>
-            <th>Gain d'usage net</th>
-            <th>Patrimoine propriétaire</th>
-            <th>Patrimoine locataire</th>
+            <th>Entrée emprunt</th>
+            <th>Sortie acquisition</th>
+            <th>Entrée loyer évité</th>
+            <th>Sortie taxe</th>
+            <th>Sortie travaux</th>
+            <th>Sortie dette (K+I+assur.)</th>
+            <th>Valeur terminale</th>
+            <th>Sortie frais de vente</th>
+            <th>Sortie solde restant dû</th>
+            <th>Flux net</th>
+            <th>Flux actualisé</th>
+            <th>Cumul actualisé (VAN)</th>
           </tr>
         </thead>
         <tbody id="tableBody"></tbody>
