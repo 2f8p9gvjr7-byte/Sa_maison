@@ -72,7 +72,9 @@ html, body {
   grid-template-columns: 340px 1fr;
   gap: 20px;
   align-items: start;
+  min-width: 0;
 }
+.grid > * { min-width: 0; }
 @media (max-width: 880px) {
   .grid { grid-template-columns: 1fr; }
 }
@@ -109,6 +111,20 @@ html, body {
   gap: 8px;
   margin-bottom: 8px;
   font-size: 13.5px;
+  min-width: 0;
+}
+.field > span { min-width: 0; }
+
+@media (max-width: 600px) {
+  .field {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "label label" "input unit";
+    row-gap: 4px;
+    margin-bottom: 14px;
+  }
+  .field span { grid-area: label; font-size: 12.5px; }
+  .field input { grid-area: input; }
+  .field em { grid-area: unit; }
 }
 .field span { color: var(--ivory); }
 .field em {
@@ -287,7 +303,7 @@ html, body {
   line-height: 1.5;
   max-width: 560px;
 }
-.sensitivity__table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sensitivity__table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 480px; }
 .sensitivity__table thead th {
   text-align: right;
   font-size: 10.5px;

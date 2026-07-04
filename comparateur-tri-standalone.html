@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>TRI crédit immobilier — au-delà du test à un an</title>
+<meta name="description" content="Comparez le vrai TRI d'un achat immobilier à crédit avec le test annuel simplifié, et à un scénario location + placement." />
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#0f1d35" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<style>
+@font-face {
+  font-family: "system-serif";
+  src: local("Iowan Old Style"), local("Georgia");
+}
+
+:root {
+  --navy-950: #0a1226;
+  --navy-900: #0f1d35;
+  --navy-800: #16294a;
+  --navy-700: #1e3560;
+  --navy-600: #2a4477;
+  --gold-500: #d4a657;
+  --gold-400: #e6c07f;
+  --ivory: #f3efe6;
+  --ivory-dim: #b9c2d6;
+  --green-500: #6fbf8b;
+  --red-500: #d97b6c;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(1200px 700px at 15% -10%, var(--navy-800), var(--navy-950) 60%);
+  color: var(--ivory);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 28px 4px 36px;
+  border-bottom: 1px solid rgba(212, 166, 87, 0.18);
+  margin-bottom: 28px;
+}
+.hero__eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.hero__title {
+  font-family: "system-serif", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.12;
+  margin: 0 0 16px;
+  color: var(--ivory);
+}
+.hero__accent { color: var(--gold-400); font-style: italic; }
+.hero__sub {
+  max-width: 640px;
+  color: var(--ivory-dim);
+  font-size: 15.5px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- Layout ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+.grid > * { min-width: 0; }
+@media (max-width: 880px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: linear-gradient(180deg, var(--navy-800), var(--navy-900));
+  border: 1px solid rgba(212, 166, 87, 0.14);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.panel__title {
+  font-family: "system-serif", Georgia, serif;
+  font-size: 19px;
+  font-weight: 500;
+  margin: 0 0 18px;
+  color: var(--gold-400);
+}
+
+/* ---------- Inputs ---------- */
+.field-group { margin-bottom: 22px; }
+.field-group:last-child { margin-bottom: 0; }
+.field-group__title {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+.field {
+  display: grid;
+  grid-template-columns: 1fr 100px auto;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  min-width: 0;
+}
+.field > span { min-width: 0; }
+
+@media (max-width: 600px) {
+  .field {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "label label" "input unit";
+    row-gap: 4px;
+    margin-bottom: 14px;
+  }
+  .field span { grid-area: label; font-size: 12.5px; }
+  .field input { grid-area: input; }
+  .field em { grid-area: unit; }
+}
+.field span { color: var(--ivory); }
+.field em {
+  font-style: normal;
+  color: var(--ivory-dim);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.field input {
+  background: var(--navy-950);
+  border: 1px solid var(--navy-600);
+  border-radius: 8px;
+  color: var(--ivory);
+  padding: 7px 9px;
+  font-size: 13.5px;
+  width: 100%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 3px rgba(212, 166, 87, 0.18);
+}
+
+/* ---------- Stats ---------- */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.stat {
+  background: var(--navy-950);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.stat__label { font-size: 11px; color: var(--ivory-dim); margin-bottom: 4px; }
+.stat__value { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Compare blocks ---------- */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+@media (max-width: 560px) {
+  .compare { grid-template-columns: 1fr; }
+}
+.compare__block {
+  background: var(--navy-950);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 16px;
+}
+.compare__block--highlight {
+  border-color: rgba(212, 166, 87, 0.4);
+  background: linear-gradient(180deg, rgba(212,166,87,0.08), var(--navy-950));
+}
+
+/* ---------- Hero result (TRI) ---------- */
+.hero-result {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: linear-gradient(90deg, rgba(212,166,87,0.1), var(--navy-950) 65%);
+  border-left: 4px solid var(--gold-500);
+  border-radius: 4px 10px 10px 4px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+@media (max-width: 560px) {
+  .hero-result { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+.hero-result__main { flex: 0 0 auto; }
+.hero-result__label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  margin-bottom: 6px;
+}
+.hero-result__number {
+  font-family: "system-serif", Georgia, serif;
+  font-style: italic;
+  font-size: 46px;
+  line-height: 1;
+  color: var(--gold-400);
+  font-weight: 500;
+}
+.hero-result__aside {
+  flex: 1 1 auto;
+  padding-left: 24px;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+@media (max-width: 560px) {
+  .hero-result__aside { border-left: none; padding-left: 0; }
+}
+.hero-result__line {
+  font-size: 12px;
+  color: var(--ivory-dim);
+  line-height: 1.5;
+}
+.hero-result__line strong { color: var(--ivory); font-size: 15px; font-variant-numeric: tabular-nums; }
+.compare__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  margin-bottom: 8px;
+}
+.compare__line { font-size: 13.5px; color: var(--ivory-dim); margin-bottom: 4px; }
+.compare__line strong { color: var(--ivory); font-variant-numeric: tabular-nums; }
+.compare__line--big { font-size: 22px; color: var(--gold-400); font-weight: 600; }
+
+.badge-slot { margin-top: 10px; }
+.badge-slot--center { text-align: center; margin: 4px 0 24px; }
+.badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.badge--ok { background: rgba(111, 191, 139, 0.16); color: var(--green-500); }
+.badge--ko { background: rgba(217, 123, 108, 0.16); color: var(--red-500); }
+
+.explain {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ivory-dim);
+  background: rgba(212,166,87,0.06);
+  border-left: 3px solid var(--gold-500);
+  padding: 12px 14px;
+  border-radius: 0 8px 8px 0;
+  margin: 4px 0 22px;
+}
+
+/* ---------- Chart ---------- */
+.chart-wrap { margin-top: 6px; }
+.chart-title {
+  font-size: 13px;
+  color: var(--ivory-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+.chart { width: 100%; height: auto; display: block; }
+.grid-line { stroke: rgba(255,255,255,0.06); stroke-width: 1; }
+.axis-label { fill: var(--ivory-dim); font-size: 11px; }
+.axis-label--accent { fill: var(--gold-400); font-size: 10px; }
+.credit-end-line { stroke: var(--gold-500); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0.8; }
+.line { fill: none; stroke-width: 2.5; }
+.line--owner { stroke: var(--gold-400); }
+.line--renter { stroke: var(--ivory-dim); stroke-dasharray: 5 3; }
+
+.legend { display: flex; gap: 18px; margin-top: 10px; }
+.legend__item { font-size: 12px; color: var(--ivory-dim); display: flex; align-items: center; gap: 6px; }
+.legend__swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend__swatch--owner { background: var(--gold-400); }
+.legend__swatch--renter { background: var(--ivory-dim); }
+
+/* ---------- Sensibilité ---------- */
+.sensitivity { margin-top: 28px; }
+.sensitivity__note {
+  font-size: 12.5px;
+  color: var(--ivory-dim);
+  margin: 0 0 12px;
+  line-height: 1.5;
+  max-width: 560px;
+}
+.sensitivity__table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 480px; }
+.sensitivity__table thead th {
+  text-align: right;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ivory-dim);
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(212,166,87,0.25);
+}
+.sensitivity__table thead th:first-child { text-align: left; }
+.sensitivity__table td {
+  text-align: right;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-variant-numeric: tabular-nums;
+  color: var(--ivory-dim);
+}
+.sensitivity__table td:first-child { text-align: left; color: var(--ivory); }
+tr.row--base td { background: rgba(212,166,87,0.1); color: var(--ivory); font-weight: 600; }
+.tag-base {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gold-400);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Table ---------- */
+.panel--table { margin-top: 20px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 1180px; }
+.cell--strong { color: var(--ivory); font-weight: 600; }
+tr.row--exit td { background: rgba(212,166,87,0.09); }
+thead th {
+  text-align: right;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ivory-dim);
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(212,166,87,0.25);
+}
+thead th:first-child { text-align: left; }
+tbody td {
+  text-align: right;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-variant-numeric: tabular-nums;
+  color: var(--ivory-dim);
+}
+tbody td:first-child { text-align: left; color: var(--ivory); font-weight: 600; }
+tr.row--creditEnd td { border-bottom: 1px solid var(--gold-500); }
+tbody tr:hover td { background: rgba(212,166,87,0.05); color: var(--ivory); }
+
+/* ---------- Footer ---------- */
+.footnote {
+  margin-top: 26px;
+  font-size: 11.5px;
+  color: var(--ivory-dim);
+  opacity: 0.7;
+  line-height: 1.5;
+  max-width: 720px;
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero__eyebrow">Au-delà de la mensualité</div>
+    <h1 class="hero__title">Le crédit finit,<br><span class="hero__accent">le bien continue</span></h1>
+    <p class="hero__sub">
+      Un test « rendement de l'année&nbsp;1 contre taux du crédit » ignore que la dette a une échéance,
+      alors que la valorisation du bien n'en a pas. Cet outil calcule le vrai TRI sur toute la durée
+      de détention, et le compare au test simplifié ainsi qu'à un scénario location&nbsp;+&nbsp;placement.
+    </p>
+  </header>
+
+  <main class="grid">
+
+    <section class="panel panel--inputs" aria-label="Hypothèses">
+      <h2 class="panel__title">Hypothèses</h2>
+
+      <div class="field-group">
+        <h3 class="field-group__title">Le bien</h3>
+        <label class="field">
+          <span>Prix d'achat</span>
+          <input id="prix" type="number" value="400000" step="1000" />
+        </label>
+        <label class="field">
+          <span>Frais d'acquisition</span>
+          <input id="frais" type="number" value="8" step="0.5" />
+          <em>%</em>
+        </label>
+        <label class="field">
+          <span>Valorisation annuelle attendue</span>
+          <input id="appreciation" type="number" value="1.5" step="0.1" />
+          <em>%</em>
+        </label>
+      </div>
+
+      <div class="field-group">
+        <h3 class="field-group__title">Le financement</h3>
+        <label class="field">
+          <span>Apport personnel</span>
+          <input id="apport" type="number" value="80000" step="1000" />
+        </label>
+        <label class="field">
+          <span>Taux du crédit (hors assurance)</span>
+          <input id="taux" type="number" value="3.10" step="0.05" />
+          <em>%</em>
+        </label>
+        <label class="field">
+          <span>Assurance emprunteur</span>
+          <input id="assurance" type="number" value="0.30" step="0.05" />
+          <em>% du capital</em>
+        </label>
+        <label class="field">
+          <span>Durée du crédit</span>
+          <input id="dureeCredit" type="number" value="25" step="1" />
+          <em>ans</em>
+        </label>
+      </div>
+
+      <div class="field-group">
+        <h3 class="field-group__title">L'usage</h3>
+        <label class="field">
+          <span>Loyer mensuel évité</span>
+          <input id="loyer" type="number" value="1500" step="10" />
+        </label>
+        <label class="field">
+          <span>Progression annuelle du loyer</span>
+          <input id="croissanceLoyer" type="number" value="1.5" step="0.1" />
+          <em>%/an</em>
+        </label>
+        <label class="field">
+          <span>Taxe foncière (aujourd'hui)</span>
+          <input id="taxe" type="number" value="2000" step="50" />
+        </label>
+        <label class="field">
+          <span>Progression annuelle de la taxe</span>
+          <input id="croissanceTaxe" type="number" value="2" step="0.1" />
+          <em>%/an</em>
+        </label>
+        <label class="field">
+          <span>Travaux, entretien, assurance</span>
+          <input id="travaux" type="number" value="2800" step="50" />
+        </label>
+        <label class="field">
+          <span>Progression annuelle des travaux</span>
+          <input id="croissanceTravaux" type="number" value="2" step="0.1" />
+          <em>%/an</em>
+        </label>
+      </div>
+
+      <div class="field-group">
+        <h3 class="field-group__title">L'horizon</h3>
+        <label class="field">
+          <span>Année de sortie (revente)</span>
+          <input id="anneeSortie" type="number" value="30" step="1" />
+          <em>ans</em>
+        </label>
+        <label class="field">
+          <span>Frais de sortie (agence, notaire…)</span>
+          <input id="fraisSortie" type="number" value="6" step="0.5" />
+          <em>% du prix de vente</em>
+        </label>
+        <label class="field">
+          <span>Taux d'actualisation</span>
+          <input id="tauxAlt" type="number" value="3" step="0.1" />
+          <em>% (coût du capital)</em>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel panel--results" aria-label="Résultats">
+      <h2 class="panel__title">Résultats</h2>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat__label">Coût total d'entrée</div>
+          <div class="stat__value" id="coutEntree">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat__label">Montant emprunté</div>
+          <div class="stat__value" id="montantEmprunte">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat__label">Mensualité</div>
+          <div class="stat__value" id="mensualite">—</div>
+        </div>
+      </div>
+
+      <div class="hero-result">
+        <div class="hero-result__main">
+          <div class="hero-result__label">TRI réel sur toute la détention</div>
+          <div class="hero-result__number"><span id="triValue">—</span></div>
+        </div>
+        <div class="hero-result__aside">
+          <div class="hero-result__line">VAN au taux alternatif<br /><strong id="vanValue">—</strong></div>
+          <div id="triBadge" class="badge-slot"></div>
+        </div>
+      </div>
+
+      <p class="explain" id="explainText"></p>
+
+      <div class="compare compare--wealth">
+        <div class="compare__block">
+          <div class="compare__eyebrow">Patrimoine final — achat à crédit</div>
+          <div class="compare__line compare__line--big" id="patrimoineProprietaire">—</div>
+        </div>
+        <div class="compare__block">
+          <div class="compare__eyebrow">Patrimoine final — location + placement</div>
+          <div class="compare__line compare__line--big" id="patrimoineLocataire">—</div>
+        </div>
+      </div>
+      <div id="ecartBadge" class="badge-slot badge-slot--center"></div>
+
+      <div class="chart-wrap">
+        <h3 class="chart-title">Trajectoire du patrimoine</h3>
+        <svg id="chartSvg" viewBox="0 0 900 340" preserveAspectRatio="none" class="chart"></svg>
+        <div class="legend">
+          <span class="legend__item"><i class="legend__swatch legend__swatch--owner"></i>Achat à crédit</span>
+          <span class="legend__item"><i class="legend__swatch legend__swatch--renter"></i>Location + placement</span>
+        </div>
+      </div>
+
+      <div class="sensitivity">
+        <h3 class="chart-title">Sensibilité à l'hypothèse de valorisation</h3>
+        <p class="sensitivity__note">
+          Le résultat final dépend presque entièrement de ce seul paramètre. Voici le TRI et la VAN pour
+          plusieurs hypothèses, toutes choses égales par ailleurs.
+        </p>
+        <div class="table-scroll">
+          <table class="sensitivity__table">
+            <thead>
+              <tr>
+                <th>Valorisation / an</th>
+                <th>TRI</th>
+                <th>VAN</th>
+                <th>Patrimoine final (achat)</th>
+              </tr>
+            </thead>
+            <tbody id="sensitivityBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="panel panel--table" aria-label="Tableau DCF détaillé">
+    <h2 class="panel__title">Tableau DCF — entrées / sorties année par année</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Année</th>
+            <th>Entrée emprunt</th>
+            <th>Sortie acquisition</th>
+            <th>Entrée loyer évité</th>
+            <th>Sortie taxe</th>
+            <th>Sortie travaux</th>
+            <th>Sortie dette (K+I+assur.)</th>
+            <th>Valeur terminale</th>
+            <th>Sortie frais de vente</th>
+            <th>Sortie solde restant dû</th>
+            <th>Flux net</th>
+            <th>Flux actualisé</th>
+            <th>Cumul actualisé (VAN)</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footnote">
+    Outil de simulation pédagogique — les hypothèses (taux, valorisation, charges) sont modifiables et n'engagent
+    aucune garantie de résultat. TRI calculé par bissection sur les flux nets ; VAN actualisée au taux du placement
+    alternatif renseigné.
+  </footer>
+
+</div>
+<script>
+/* ============================================================
+   MOTEUR DE CALCUL — Crédit immobilier, TRI/VAN vs test naïf
+   ============================================================ */
+
+/**
+ * Construit le tableau d'amortissement annuel d'un prêt classique
+ * (mensualité constante, méthode française).
+ */
+function buildAmortization(principal, annualRatePct, insuranceRatePct, years) {
+  const r = annualRatePct / 100 / 12;
+  const nMonths = Math.round(years * 12);
+  const insMonthly = (insuranceRatePct / 100 / 12) * principal; // assurance sur capital initial (méthode courante)
+
+  let payment;
+  if (r === 0) {
+    payment = principal / nMonths;
+  } else {
+    payment = (principal * r) / (1 - Math.pow(1 + r, -nMonths));
+  }
+
+  let balance = principal;
+  const monthly = [];
+  for (let m = 1; m <= nMonths; m++) {
+    const interest = balance * r;
+    let capital = payment - interest;
+    if (capital > balance) capital = balance;
+    balance = Math.max(0, balance - capital);
+    monthly.push({ month: m, interest, capital, insurance: insMonthly, balance });
+  }
+
+  // Agrégation annuelle
+  const annual = [];
+  const totalYears = Math.ceil(nMonths / 12);
+  for (let y = 1; y <= totalYears; y++) {
+    const slice = monthly.slice((y - 1) * 12, y * 12);
+    const interestPaid = slice.reduce((s, x) => s + x.interest, 0);
+    const capitalPaid = slice.reduce((s, x) => s + x.capital, 0);
+    const insurancePaid = slice.reduce((s, x) => s + x.insurance, 0);
+    const balanceEnd = slice.length ? slice[slice.length - 1].balance : 0;
+    annual.push({
+      year: y,
+      interestPaid,
+      capitalPaid,
+      insurancePaid,
+      debtService: interestPaid + capitalPaid,
+      totalPaid: interestPaid + capitalPaid + insurancePaid,
+      balanceEnd,
+    });
+  }
+  return { monthly, annual, payment, nMonths };
+}
+
+/** Valeur du bien à l'année t (appréciation composée) */
+function propertyValue(priceAchat, appreciationPct, t) {
+  return priceAchat * Math.pow(1 + appreciationPct / 100, t);
+}
+
+/** VAN pour un taux donné */
+function npv(rate, cashflows) {
+  return cashflows.reduce((sum, cf, t) => sum + cf / Math.pow(1 + rate, t), 0);
+}
+
+/** TRI par bissection (les cashflows changent de signe une seule fois normalement) */
+function irr(cashflows) {
+  let lo = -0.99,
+    hi = 5.0;
+  let fLo = npv(lo, cashflows);
+  let fHi = npv(hi, cashflows);
+  if (isNaN(fLo) || isNaN(fHi)) return null;
+  if (fLo * fHi > 0) {
+    // pas de racine évidente dans l'intervalle : recherche élargie
+    hi = 20;
+    fHi = npv(hi, cashflows);
+    if (fLo * fHi > 0) return null;
+  }
+  for (let i = 0; i < 200; i++) {
+    const mid = (lo + hi) / 2;
+    const fMid = npv(mid, cashflows);
+    if (Math.abs(fMid) < 1e-6) return mid;
+    if (fLo * fMid < 0) {
+      hi = mid;
+      fHi = fMid;
+    } else {
+      lo = mid;
+      fLo = fMid;
+    }
+  }
+  return (lo + hi) / 2;
+}
+
+/**
+ * Fait varier le taux de valorisation annuel et recalcule TRI/VAN/patrimoine
+ * pour chaque scénario, afin de montrer à quel point le résultat dépend de
+ * cette hypothèse unique.
+ */
+function computeSensitivity(baseParams, appreciationScenarios) {
+  return appreciationScenarios.map((appreciationPct) => {
+    const res = computeScenario({ ...baseParams, appreciationPct });
+    return {
+      appreciationPct,
+      tri: res.tri,
+      van: res.van,
+      patrimoineFinalProprietaire: res.patrimoineFinalProprietaire,
+      isBase: appreciationPct === baseParams.appreciationPct,
+    };
+  });
+}
+
+/**
+ * Calcule un DCF (discounted cash flow) complet de l'opération : entrées et
+ * sorties explicites année par année, valeur terminale à la date de sortie
+ * choisie (au taux de valorisation choisi), puis actualisation.
+ *
+ * params = {
+ *   prix, fraisPct,
+ *   apport, tauxCredit, assurancePct, dureeCredit,
+ *   loyerMensuel, croissanceLoyerPct,
+ *   taxeAnnuelle, croissanceTaxePct,
+ *   travauxAnnuels, croissanceTravauxPct,
+ *   appreciationPct, anneeSortie,
+ *   tauxActualisation
+ * }
+ */
+function computeScenario(p) {
+  const coutTotalEntree = p.prix * (1 + p.fraisPct / 100);
+  const montantEmprunte = Math.max(0, coutTotalEntree - p.apport);
+
+  const amort = buildAmortization(montantEmprunte, p.tauxCredit, p.assurancePct, p.dureeCredit);
+
+  const N = p.anneeSortie;
+  const rAlt = p.tauxActualisation / 100;
+  const loyerAnnuelInitial = p.loyerMensuel * 12;
+
+  // --- Ligne t = 0 : acquisition financée par emprunt + apport ---
+  const rows = [
+    {
+      year: 0,
+      entreeEmprunt: montantEmprunte,
+      sortieAcquisition: -coutTotalEntree,
+      entreeLoyer: 0,
+      sortieTaxe: 0,
+      sortieTravaux: 0,
+      sortieDette: 0,
+      valeurTerminale: 0,
+      sortieSoldeRestant: 0,
+      sortieFraisVente: 0,
+      fluxNet: montantEmprunte - coutTotalEntree, // = -apport
+      valeurBien: p.prix,
+      balanceEnd: montantEmprunte,
+      patrimoineProprietaire: p.prix - montantEmprunte,
+      patrimoineLocataire: p.apport,
+    },
+  ];
+
+  const cashflows = [rows[0].fluxNet];
+
+  // Portefeuille "location + placement" (référence pédagogique)
+  let portefeuilleLocataire = p.apport;
+
+  for (let t = 1; t <= N; t++) {
+    const amortYear = t <= amort.annual.length ? amort.annual[t - 1] : null;
+    const sortieDette = amortYear ? -(amortYear.debtService + amortYear.insurancePaid) : 0;
+    const balanceEnd = amortYear ? amortYear.balanceEnd : 0;
+
+    const entreeLoyer = loyerAnnuelInitial * Math.pow(1 + p.croissanceLoyerPct / 100, t - 1);
+    const sortieTaxe = -p.taxeAnnuelle * Math.pow(1 + p.croissanceTaxePct / 100, t - 1);
+    const sortieTravaux = -p.travauxAnnuels * Math.pow(1 + p.croissanceTravauxPct / 100, t - 1);
+
+    const valeurBien = propertyValue(p.prix, p.appreciationPct, t);
+
+    let valeurTerminale = 0;
+    let sortieSoldeRestant = 0;
+    let sortieFraisVente = 0;
+    if (t === N) {
+      valeurTerminale = valeurBien;
+      sortieSoldeRestant = -balanceEnd;
+      sortieFraisVente = -valeurBien * (p.fraisSortiePct / 100);
+    }
+
+    const fluxNet =
+      entreeLoyer + sortieTaxe + sortieTravaux + sortieDette + valeurTerminale + sortieSoldeRestant + sortieFraisVente;
+    cashflows.push(fluxNet);
+
+    // --- Scénario location + placement (référence) ---
+    portefeuilleLocataire *= 1 + rAlt;
+    const depenseProprietaire = -sortieTaxe - sortieTravaux - sortieDette;
+    const depenseLocataire = entreeLoyer;
+    const surplusInvesti = depenseProprietaire - depenseLocataire;
+    portefeuilleLocataire += surplusInvesti;
+    if (portefeuilleLocataire < 0) portefeuilleLocataire = 0;
+
+    rows.push({
+      year: t,
+      entreeEmprunt: 0,
+      sortieAcquisition: 0,
+      entreeLoyer,
+      sortieTaxe,
+      sortieTravaux,
+      sortieDette,
+      valeurTerminale,
+      sortieSoldeRestant,
+      sortieFraisVente,
+      fluxNet,
+      valeurBien,
+      balanceEnd,
+      patrimoineProprietaire: valeurBien - balanceEnd + (t === N ? sortieFraisVente : 0),
+      patrimoineLocataire: portefeuilleLocataire,
+    });
+  }
+
+  // --- Actualisation ligne par ligne (table DCF) ---
+  let cumulActualise = 0;
+  rows.forEach((row) => {
+    const facteur = 1 / Math.pow(1 + rAlt, row.year);
+    row.fluxActualise = row.fluxNet * facteur;
+    cumulActualise += row.fluxActualise;
+    row.cumulActualise = cumulActualise;
+  });
+
+  const tri = irr(cashflows);
+  const van = npv(rAlt, cashflows);
+
+  const lastRow = rows[rows.length - 1];
+  const patrimoineFinalProprietaire = lastRow.valeurBien - lastRow.balanceEnd + lastRow.sortieFraisVente;
+  const patrimoineFinalLocataire = lastRow.patrimoineLocataire;
+
+  return {
+    coutTotalEntree,
+    montantEmprunte,
+    amort,
+    rows,
+    cashflows,
+    tri,
+    van,
+    patrimoineFinalProprietaire,
+    patrimoineFinalLocataire,
+    ecartPatrimoine: patrimoineFinalProprietaire - patrimoineFinalLocataire,
+  };
+}
+
+
+const fmtEUR = (n) =>
+  new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(n)) + " €";
+const fmtPct = (n) => (isFinite(n) ? n.toFixed(2).replace(".", ",") + " %" : "—");
+
+const $ = (id) => document.getElementById(id);
+
+function readParams() {
+  return {
+    prix: +$("prix").value,
+    fraisPct: +$("frais").value,
+    apport: +$("apport").value,
+    tauxCredit: +$("taux").value,
+    assurancePct: +$("assurance").value,
+    dureeCredit: +$("dureeCredit").value,
+    loyerMensuel: +$("loyer").value,
+    croissanceLoyerPct: +$("croissanceLoyer").value,
+    taxeAnnuelle: +$("taxe").value,
+    croissanceTaxePct: +$("croissanceTaxe").value,
+    travauxAnnuels: +$("travaux").value,
+    croissanceTravauxPct: +$("croissanceTravaux").value,
+    appreciationPct: +$("appreciation").value,
+    anneeSortie: +$("anneeSortie").value,
+    fraisSortiePct: +$("fraisSortie").value,
+    tauxActualisation: +$("tauxAlt").value,
+  };
+}
+
+function verdictBadge(ok, textOk, textKo) {
+  const span = document.createElement("span");
+  span.className = "badge " + (ok ? "badge--ok" : "badge--ko");
+  span.textContent = ok ? textOk : textKo;
+  return span;
+}
+
+function render() {
+  const p = readParams();
+  const res = computeScenario(p);
+
+  // --- Résumé haut de page ---
+  $("coutEntree").textContent = fmtEUR(res.coutTotalEntree);
+  $("montantEmprunte").textContent = fmtEUR(res.montantEmprunte);
+  $("mensualite").textContent = fmtEUR(res.amort.payment) + " / mois";
+
+  $("triValue").textContent = res.tri !== null ? fmtPct(res.tri * 100) : "n/c";
+  $("vanValue").textContent = fmtEUR(res.van);
+
+  const triBadgeHost = $("triBadge");
+  triBadgeHost.innerHTML = "";
+  const triFavorable = res.tri !== null && res.tri * 100 > p.tauxActualisation;
+  triBadgeHost.appendChild(
+    verdictBadge(triFavorable, "Rentable vs placement alternatif", "Moins rentable que le placement")
+  );
+
+  $("patrimoineProprietaire").textContent = fmtEUR(res.patrimoineFinalProprietaire);
+  $("patrimoineLocataire").textContent = fmtEUR(res.patrimoineFinalLocataire);
+  const ecartHost = $("ecartBadge");
+  ecartHost.innerHTML = "";
+  const buyWins = res.ecartPatrimoine > 0;
+  ecartHost.appendChild(
+    verdictBadge(buyWins, "Achat gagnant de " + fmtEUR(Math.abs(res.ecartPatrimoine)), "Location+placement gagnant de " + fmtEUR(Math.abs(res.ecartPatrimoine)))
+  );
+
+  // --- Explication dynamique du résultat ---
+  const explain = $("explainText");
+  if (triFavorable) {
+    explain.textContent =
+      "Le TRI (" +
+      fmtPct(res.tri * 100) +
+      ") dépasse le taux de placement alternatif (" +
+      fmtPct(p.tauxActualisation) +
+      ") : sur " +
+      p.anneeSortie +
+      " ans, le crédit s'éteint avant la sortie, si bien que la fin de période profite pleinement de la valorisation sans plus aucun coût de financement.";
+  } else {
+    explain.textContent =
+      "Le TRI (" +
+      (res.tri !== null ? fmtPct(res.tri * 100) : "n/c") +
+      ") est inférieur au taux de placement alternatif (" +
+      fmtPct(p.tauxActualisation) +
+      ") : la valorisation espérée et le loyer évité ne suffisent pas à compenser le coût cumulé du crédit, des charges et des frais sur cette durée.";
+  }
+
+  renderTable(res, p);
+  renderChart(res, p);
+  renderSensitivity(p);
+}
+
+function renderSensitivity(p) {
+  const base = p.appreciationPct;
+  // construit une grille autour de l'hypothèse choisie, plus 0 % en référence basse
+  const raw = [0, 0.5, 1, base, 1.5, 2, 3].map((v) => Math.round(v * 10) / 10);
+  const scenarios = [...new Set(raw)].sort((a, b) => a - b);
+
+  const results = computeSensitivity(p, scenarios);
+  const tbody = $("sensitivityBody");
+  tbody.innerHTML = "";
+  results.forEach((r) => {
+    const tr = document.createElement("tr");
+    if (r.isBase) tr.classList.add("row--base");
+    tr.innerHTML = `
+      <td>${fmtPct(r.appreciationPct)}${r.isBase ? " <span class='tag-base'>hypothèse retenue</span>" : ""}</td>
+      <td>${r.tri !== null ? fmtPct(r.tri * 100) : "n/c"}</td>
+      <td>${fmtEUR(r.van)}</td>
+      <td>${fmtEUR(r.patrimoineFinalProprietaire)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderTable(res, p) {
+  const tbody = $("tableBody");
+  tbody.innerHTML = "";
+  res.rows.forEach((row) => {
+    const tr = document.createElement("tr");
+    if (row.year === p.dureeCredit) tr.classList.add("row--creditEnd");
+    if (row.year === p.anneeSortie) tr.classList.add("row--exit");
+    tr.innerHTML = `
+      <td>${row.year}</td>
+      <td>${row.entreeEmprunt ? fmtEUR(row.entreeEmprunt) : "—"}</td>
+      <td>${row.sortieAcquisition ? fmtEUR(row.sortieAcquisition) : "—"}</td>
+      <td>${row.entreeLoyer ? fmtEUR(row.entreeLoyer) : "—"}</td>
+      <td>${row.sortieTaxe ? fmtEUR(row.sortieTaxe) : "—"}</td>
+      <td>${row.sortieTravaux ? fmtEUR(row.sortieTravaux) : "—"}</td>
+      <td>${row.sortieDette ? fmtEUR(row.sortieDette) : "—"}</td>
+      <td>${row.valeurTerminale ? fmtEUR(row.valeurTerminale) : "—"}</td>
+      <td>${row.sortieFraisVente ? fmtEUR(row.sortieFraisVente) : "—"}</td>
+      <td>${row.sortieSoldeRestant ? fmtEUR(row.sortieSoldeRestant) : "—"}</td>
+      <td class="cell--strong">${fmtEUR(row.fluxNet)}</td>
+      <td>${fmtEUR(row.fluxActualise)}</td>
+      <td class="cell--strong">${fmtEUR(row.cumulActualise)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderChart(res, p) {
+  const svg = $("chartSvg");
+  svg.innerHTML = "";
+  const W = svg.viewBox.baseVal.width || 900;
+  const H = svg.viewBox.baseVal.height || 340;
+  const padL = 60,
+    padR = 20,
+    padT = 20,
+    padB = 30;
+
+  const rows = res.rows;
+  const maxY = Math.max(...rows.map((r) => Math.max(r.patrimoineProprietaire, r.patrimoineLocataire))) * 1.08;
+  const n = rows.length;
+
+  const xFor = (i) => padL + (i / (n - 1)) * (W - padL - padR);
+  const yFor = (v) => H - padB - (v / maxY) * (H - padT - padB);
+
+  // grille horizontale
+  for (let g = 0; g <= 4; g++) {
+    const val = (maxY / 4) * g;
+    const y = yFor(val);
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", padL);
+    line.setAttribute("x2", W - padR);
+    line.setAttribute("y1", y);
+    line.setAttribute("y2", y);
+    line.setAttribute("class", "grid-line");
+    svg.appendChild(line);
+
+    const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    label.setAttribute("x", padL - 8);
+    label.setAttribute("y", y + 4);
+    label.setAttribute("class", "axis-label");
+    label.setAttribute("text-anchor", "end");
+    label.textContent = Math.round(val / 1000) + "k";
+    svg.appendChild(label);
+  }
+
+  // ligne fin de crédit
+  if (p.dureeCredit <= p.anneeSortie) {
+    const xEnd = xFor(p.dureeCredit);
+    const vline = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    vline.setAttribute("x1", xEnd);
+    vline.setAttribute("x2", xEnd);
+    vline.setAttribute("y1", padT);
+    vline.setAttribute("y2", H - padB);
+    vline.setAttribute("class", "credit-end-line");
+    svg.appendChild(vline);
+
+    const vlabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    vlabel.setAttribute("x", xEnd + 4);
+    vlabel.setAttribute("y", padT + 12);
+    vlabel.setAttribute("class", "axis-label axis-label--accent");
+    vlabel.textContent = "fin du crédit";
+    svg.appendChild(vlabel);
+  }
+
+  function buildPath(key) {
+    return rows.map((r, i) => `${i === 0 ? "M" : "L"} ${xFor(i)} ${yFor(r[key])}`).join(" ");
+  }
+
+  const pathOwner = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  pathOwner.setAttribute("d", buildPath("patrimoineProprietaire"));
+  pathOwner.setAttribute("class", "line line--owner");
+  svg.appendChild(pathOwner);
+
+  const pathRenter = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  pathRenter.setAttribute("d", buildPath("patrimoineLocataire"));
+  pathRenter.setAttribute("class", "line line--renter");
+  svg.appendChild(pathRenter);
+
+  // axe X (années clés)
+  const maxYear = rows[rows.length - 1].year;
+  [0, Math.round(maxYear / 2), maxYear].forEach((yr) => {
+    const i = yr; // rows[0] = année 0
+    const x = xFor(i);
+    const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    label.setAttribute("x", x);
+    label.setAttribute("y", H - 8);
+    label.setAttribute("class", "axis-label");
+    label.setAttribute("text-anchor", "middle");
+    label.textContent = "an " + yr;
+    svg.appendChild(label);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", render));
+  render();
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+});
+
+</script>
+</body>
+</html>
