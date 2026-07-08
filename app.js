@@ -4,6 +4,64 @@ const fmtPct = (n) => (isFinite(n) ? n.toFixed(2).replace(".", ",") + " %" : "�
 
 const $ = (id) => document.getElementById(id);
 
+/* ============================================================
+   PERSISTANCE — sauvegarde automatique des saisies (localStorage)
+   ============================================================ */
+const STORAGE_KEY = "tri-credit-inputs-v1";
+const INPUT_IDS = [
+  "prix", "frais", "appreciation",
+  "apport", "taux", "assurance", "dureeCredit",
+  "loyer", "croissanceLoyer", "taxe", "croissanceTaxe", "travaux", "croissanceTravaux",
+  "anneeSortie", "fraisSortie", "tauxAlt",
+];
+
+function saveInputs() {
+  const data = {};
+  INPUT_IDS.forEach((id) => {
+    const el = $(id);
+    if (el) data[id] = el.value;
+  });
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (e) {
+    // localStorage indisponible (navigation privée, quota…) : on ignore silencieusement
+  }
+  flashSavedBadge();
+}
+
+function loadInputs() {
+  let data;
+  try {
+    data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  } catch (e) {
+    data = null;
+  }
+  if (!data) return;
+  INPUT_IDS.forEach((id) => {
+    const el = $(id);
+    if (el && data[id] !== undefined && data[id] !== "") {
+      el.value = data[id];
+    }
+  });
+}
+
+function resetInputs() {
+  if (!confirm("Réinitialiser tous les champs à leurs valeurs par défaut ?")) return;
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (e) {}
+  location.reload();
+}
+
+let savedBadgeTimeout = null;
+function flashSavedBadge() {
+  const el = $("savedBadge");
+  if (!el) return;
+  el.classList.add("saved-badge--visible");
+  clearTimeout(savedBadgeTimeout);
+  savedBadgeTimeout = setTimeout(() => el.classList.remove("saved-badge--visible"), 1200);
+}
+
 function readParams() {
   return {
     prix: +$("prix").value,
@@ -220,7 +278,18 @@ function renderChart(res, p) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", render));
+  loadInputs();
+
+  document.querySelectorAll("input").forEach((inp) =>
+    inp.addEventListener("input", () => {
+      saveInputs();
+      render();
+    })
+  );
+
+  const resetBtn = $("resetInputs");
+  if (resetBtn) resetBtn.addEventListener("click", resetInputs);
+
   render();
 
   if ("serviceWorker" in navigator) {

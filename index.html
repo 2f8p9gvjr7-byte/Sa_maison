@@ -26,7 +26,13 @@
   <main class="grid">
 
     <section class="panel panel--inputs" aria-label="Hypothèses">
-      <h2 class="panel__title">Hypothèses</h2>
+      <div class="panel__header">
+        <h2 class="panel__title">Hypothèses</h2>
+        <div class="panel__header-actions">
+          <span id="savedBadge" class="saved-badge">Sauvegardé</span>
+          <button type="button" id="resetInputs" class="btn-reset">Réinitialiser</button>
+        </div>
+      </div>
 
       <div class="field-group">
         <h3 class="field-group__title">Le bien</h3>

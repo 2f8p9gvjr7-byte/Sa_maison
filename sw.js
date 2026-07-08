@@ -1,4 +1,4 @@
-const CACHE_NAME = "tri-credit-v1";
+const CACHE_NAME = "tri-credit-v2";
 const ASSETS = [
   "./index.html",
   "./style.css",

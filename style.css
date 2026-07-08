@@ -93,6 +93,49 @@ html, body {
   color: var(--gold-400);
 }
 
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.panel__header .panel__title { margin-bottom: 0; }
+.panel__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.saved-badge {
+  font-size: 11px;
+  color: #7fd99a;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.saved-badge--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.btn-reset {
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--gold-400, #d4a657);
+  background: transparent;
+  border: 1px solid rgba(212, 166, 87, 0.35);
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-reset:hover {
+  background: rgba(212, 166, 87, 0.1);
+  border-color: rgba(212, 166, 87, 0.6);
+}
+
 /* ---------- Inputs ---------- */
 .field-group { margin-bottom: 22px; }
 .field-group:last-child { margin-bottom: 0; }
